@@ -15,11 +15,15 @@ Open `http://localhost:3000`. Run `npm run typecheck` and `npm run build` before
 
 Update `src/content/site.ts` for personal details, links, palette, services, disciplines and projects. Only projects marked `Completed` appear in Selected Work. Planned concepts appear under Upcoming Experiments. The portfolio site itself is marked `Work in progress` until reviewed. Each project gets a page at `/work/[slug]`; the template only renders fields with content.
 
-To add a project, append an object to `projects` with a unique slug, title, category, description and status. Add honest optional fields such as `overview`, `brief`, `process`, `implementation`, `learnings`, and `credits` when they exist. Update the template if a real project needs image or video sections.
+To add a project, append an object to `projects` with a unique slug, title, category, description and status. Optional fields include `discipline` (`graphic`, `product`, or `development`), `hero`, `heroVideo`, `gallery`, `overview`, `brief`, `problem`, `research`, `moodboard`, `exploration`, `typography`, `palette`, `process`, `finalDesigns`, `prototypeUrl`, `liveUrl`, `implementation`, `learnings`, and `credits`. Empty sections stay hidden. Media entries require `src`, descriptive `alt`, `width`, and `height`; put licensed files in `public/` and record their sources in `credits`.
 
 ## Contact
 
-The contact form is visibly disabled because no submission provider or real email address was supplied. Add a verified email and social URLs to `site.ts`. To enable the form, connect a real provider and replace the submit handler in `ContactForm` in `src/components/Experience.tsx`; do not simply remove `disabled`.
+The contact form is visibly disabled because no submission provider or real email address was supplied. Add verified email and social URLs to `site.ts`. To enable submission, configure a form provider that accepts a multipart `POST` (for example, a Formspree endpoint) and set `NEXT_PUBLIC_CONTACT_ENDPOINT` in `.env.local` or the hosting build environment. Rebuild after setting it. The UI reports success only after the endpoint returns a successful response; test delivery before publishing. The endpoint is public in the static bundle, so do not put secrets in this variable.
+
+## Playground
+
+Six working studies live in `src/components/Experience.tsx` and `src/components/MoreExperiments.tsx`: liquid type, a material switcher, colour compositions, draggable gravity shapes, generative canvas art, and scroll controlled kinetic type. The gravity shapes also move with arrow keys. The material scene uses a lightweight CSS fallback on small touch screens, reduced motion devices, and browsers without WebGL.
 
 ## Assets and licensing
 

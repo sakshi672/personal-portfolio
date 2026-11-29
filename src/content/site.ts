@@ -1,6 +1,15 @@
 export type Status = "Planned" | "In exploration" | "Work in progress" | "Completed";
-export type Project = { slug:string; title:string; category:string; description:string; status:Status; year?:string; overview?:string; brief?:string; process?:string; implementation?:string; learnings?:string; credits?:string };
-export const site = { name:"Sakshi Gupta", email:"", socials:[] as {label:string;url:string}[], resumeUrl:"", contactProvider:"", palette:{paper:"#F7F6F2",ink:"#222222",lavender:"#DCDCF2",sage:"#DCE6D5",peach:"#F1D8CB"}, features:{intro:true,webgl:true} };
+export type ProjectMedia = { src:string; alt:string; caption?:string; width:number; height:number };
+export type Project = {
+ slug:string; title:string; category:string; description:string; status:Status; year?:string;
+ discipline?:"graphic"|"product"|"development";
+ hero?:ProjectMedia; heroVideo?:string; gallery?:ProjectMedia[];
+ overview?:string; brief?:string; problem?:string; research?:string; moodboard?:ProjectMedia[];
+ exploration?:string; typography?:string; palette?:string[]; process?:string;
+ finalDesigns?:string; prototypeUrl?:string; liveUrl?:string;
+ implementation?:string; learnings?:string; credits?:string;
+};
+export const site = { name:"Sakshi Gupta", email:"", socials:[{label:"GitHub",url:"https://github.com/sakshi672"}] as {label:string;url:string}[], resumeUrl:"", palette:{paper:"#F7F6F2",ink:"#222222",lavender:"#DCDCF2",sage:"#DCE6D5",peach:"#F1D8CB"}, features:{intro:true,webgl:true} };
 export const projects:Project[] = [
  {slug:"portfolio",title:"A mind in motion",category:"Creative development · This website",description:"An evolving digital space for experiments at the intersection of design and code.",status:"Work in progress",year:"2026",overview:"This portfolio is a living creative development study. Its first iteration explores editorial composition, procedural 3D and small interactions.",brief:"Create a space that feels like entering a curious mind, while keeping navigation clear and content honest.",process:"A restrained paper palette and oversized type create the editorial foundation. A procedural sculpture and interactive experiments add motion without relying on licensed assets.",implementation:"Next.js App Router, TypeScript, React Three Fiber, Drei, GSAP and CSS.",learnings:"Ongoing: reviewing the balance between motion, performance and accessibility.",credits:"Original procedural visuals and code. System fonts are used."},
  {slug:"maison-aura",title:"Maison Aura",category:"Branding and Art Direction",description:"An independent luxury fragrance brand concept exploring identity, packaging and visual storytelling.",status:"Planned"},
