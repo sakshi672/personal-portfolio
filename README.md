@@ -25,6 +25,10 @@ The contact form is visibly disabled because no submission provider or real emai
 
 Six working studies live in `src/components/Experience.tsx` and `src/components/MoreExperiments.tsx`: liquid type, a material switcher, colour compositions, draggable gravity shapes, generative canvas art, and scroll controlled kinetic type. The gravity shapes also move with arrow keys. The material scene uses a lightweight CSS fallback on small touch screens, reduced motion devices, and browsers without WebGL.
 
+## Artwork collections
+
+The Wordmark Archive (`/work/wordmark-archive/`) and The Poster Club (`/work/poster-club/`) contain 30 original studies each. Edit the concepts and SVG treatments in `src/art/wordmarks.ts` and `src/art/posters.ts`, then run `npm run art:build` to refresh the static gallery images in `public/art/`. `npm run build` runs this generation automatically. Detail views generate their variations from the same source and offer SVG and high resolution PNG downloads in the browser. Six posters have optional motion previews; downloaded files are static. Run `node scripts/verify-art.mjs` to validate all SVGs and create contact sheets in ignored `out/art-review/`.
+
 ## Assets and licensing
 
 No third-party visual assets are bundled. The site uses system fonts and geometry generated at runtime. The code's library dependencies retain their respective licenses in `node_modules`.

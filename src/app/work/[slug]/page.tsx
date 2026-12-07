@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-export function generateStaticParams() { return projects.map(project => ({ slug: project.slug })); }
+export function generateStaticParams() { return projects.filter(project => !project.collection).map(project => ({ slug: project.slug })); }
 
 function Media({ item }: { item: ProjectMedia }) {
   return <figure><Image src={item.src} alt={item.alt} width={item.width} height={item.height} /><figcaption>{item.caption}</figcaption></figure>;
@@ -12,7 +12,7 @@ function Media({ item }: { item: ProjectMedia }) {
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projects.find(item => item.slug === slug);
-  if (!project) notFound();
+  if (!project || project.collection) notFound();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const sections = [
     ["Overview", project.overview], ["Creative brief", project.brief],
